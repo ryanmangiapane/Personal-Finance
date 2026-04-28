@@ -1,0 +1,96 @@
+<!-- Modals -->
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+  <!-- Transaction modal -->
+  <div class="modal" id="modal-tx" hidden role="dialog" aria-labelledby="modal-tx-title">
+    <header>
+      <h3 id="modal-tx-title">Log Transaction</h3>
+      <button class="close" data-close>×</button>
+    </header>
+    <form id="form-tx">
+      <input type="hidden" name="id" />
+      <label>
+        <span>Category</span>
+        <select name="category_id" required></select>
+      </label>
+      <label>
+        <span>Amount</span>
+        <input name="amount" type="number" step="0.01" min="0.01" required placeholder="0.00" />
+      </label>
+      <label>
+        <span>Date</span>
+        <input name="occurred_on" type="date" required />
+      </label>
+      <label>
+        <span>Note <em>(optional)</em></span>
+        <input name="note" type="text" maxlength="255" placeholder="What was this for?" />
+      </label>
+      <footer>
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </footer>
+    </form>
+  </div>
+
+  <!-- Category modal -->
+  <div class="modal" id="modal-cat" hidden role="dialog" aria-labelledby="modal-cat-title">
+    <header>
+      <h3 id="modal-cat-title">Edit Category</h3>
+      <button class="close" data-close>×</button>
+    </header>
+    <form id="form-cat">
+      <input type="hidden" name="id" />
+      <label>
+        <span>Name</span>
+        <input name="name" type="text" required />
+      </label>
+      <div class="row">
+        <label>
+          <span>Kind</span>
+          <select name="kind">
+            <option value="cost">Cost</option>
+            <option value="revenue">Revenue</option>
+          </select>
+        </label>
+        <label>
+          <span>Cadence</span>
+          <select name="cadence">
+            <option value="monthly">Monthly</option>
+            <option value="weekly">Weekly</option>
+            <option value="annual">Annual</option>
+            <option value="one_time">One-time</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label>
+          <span>Projected amount</span>
+          <input name="projected_amount" type="number" step="0.01" min="0" required />
+        </label>
+        <label>
+          <span>Due on <em>(one-time)</em></span>
+          <input name="due_on" type="date" />
+        </label>
+      </div>
+      <label>
+        <span>Group <em>(optional)</em></span>
+        <input name="group_tag" type="text" placeholder="e.g. Living Expenses" />
+      </label>
+      <footer class="split">
+        <button type="button" class="btn danger" id="btn-archive" hidden>Archive</button>
+        <div>
+          <button type="button" class="btn ghost" data-close>Cancel</button>
+          <button type="submit" class="btn primary">Save</button>
+        </div>
+      </footer>
+    </form>
+  </div>
+
+  <!-- Drawer / category detail -->
+  <div class="modal wide" id="modal-detail" hidden role="dialog">
+    <header>
+      <h3 id="modal-detail-title">Category</h3>
+      <button class="close" data-close>×</button>
+    </header>
+    <div id="modal-detail-body"></div>
+  </div>
+</div>

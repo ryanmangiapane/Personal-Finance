@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Ledger{% endblock %} · Personal Finance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
+</head>
+<body data-active-tab="{{ active_tab }}">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span class="brand-name">Ledger</span>
+    </div>
+
+    <nav class="tabs">
+      <a class="tab {% if active_tab == 'profit' %}is-active{% endif %}" href="{{ url_for('main.profit') }}" data-accent="indigo">Profit</a>
+      <a class="tab {% if active_tab == 'revenue' %}is-active{% endif %}" href="{{ url_for('main.revenue') }}" data-accent="emerald">Revenue</a>
+      <a class="tab {% if active_tab == 'costs' %}is-active{% endif %}" href="{{ url_for('main.costs') }}" data-accent="rose">Costs</a>
+    </nav>
+
+    <div class="period-control">
+      <div class="seg" id="period-seg">
+        <button data-period="daily">Daily</button>
+        <button data-period="weekly">Weekly</button>
+        <button data-period="monthly" class="is-active">Monthly</button>
+        <button data-period="annual">Annual</button>
+      </div>
+      <div class="date-stepper">
+        <button id="date-prev" aria-label="Previous">‹</button>
+        <button id="date-today" class="today">Today</button>
+        <span id="date-label">—</span>
+        <button id="date-next" aria-label="Next">›</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "_modals.html" %}
+
+  <div id="toast-host"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

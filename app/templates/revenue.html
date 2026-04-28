@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Revenue{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-head">
+    <h1>Revenue</h1>
+    <p class="muted" id="period-summary">—</p>
+  </div>
+  <div class="kpi-grid kpi-4">
+    <article class="kpi emerald">
+      <span class="kpi-label">Gross Pay</span>
+      <span class="kpi-value" id="kpi-gross">—</span>
+      <span class="kpi-sub">Before deductions</span>
+    </article>
+    <article class="kpi rose">
+      <span class="kpi-label">Deductions</span>
+      <span class="kpi-value" id="kpi-deductions">—</span>
+      <span class="kpi-sub" id="kpi-deductions-sub">Taxes + benefits</span>
+    </article>
+    <article class="kpi emerald">
+      <span class="kpi-label">Net Pay (Take-home)</span>
+      <span class="kpi-value" id="kpi-proj">—</span>
+      <span class="kpi-sub" id="kpi-takehome">—</span>
+    </article>
+    <article class="kpi indigo">
+      <span class="kpi-label">Actual Received</span>
+      <span class="kpi-value" id="kpi-act">—</span>
+      <span class="kpi-sub" id="kpi-var-sub">vs. plan</span>
+    </article>
+  </div>
+</section>
+
+<section class="panel">
+  <header class="panel-head">
+    <h2>How we get to Net Pay</h2>
+    <span class="muted small" id="breakdown-note">Gross → deductions → take-home</span>
+  </header>
+  <div class="waterfall" id="waterfall">
+    <!-- populated by revenue.js -->
+  </div>
+</section>
+
+<section class="panel">
+  <header class="panel-head">
+    <h2>Where Your Gross Pay Goes</h2>
+    <div class="head-actions">
+      <button class="btn primary emerald" id="btn-new-tx">+ Add income</button>
+      <button class="btn ghost" id="btn-new-cat">+ New category</button>
+    </div>
+  </header>
+  <div class="split-vis">
+    <div class="chart-wrap small"><canvas id="chart-pie"></canvas></div>
+    <div class="legend" id="chart-legend"></div>
+  </div>
+</section>
+
+<section class="panel">
+  <header class="panel-head">
+    <h2>Line Items</h2>
+    <span class="muted small">Sorted by projected, descending</span>
+  </header>
+  <div class="table-wrap">
+    <table class="data-table" id="items-table">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Cadence</th>
+          <th class="num">Projected</th>
+          <th class="num">Actual</th>
+          <th class="num">Δ</th>
+          <th class="num">% of total</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/tab_view.js') }}"></script>
+<script src="{{ url_for('static', filename='js/revenue.js') }}"></script>
+{% endblock %}

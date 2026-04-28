@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Profit{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-head">
+    <h1>Profit</h1>
+    <p class="muted" id="period-summary">—</p>
+  </div>
+  <div class="kpi-grid kpi-3">
+    <article class="kpi indigo">
+      <span class="kpi-label">Projected Profit</span>
+      <span class="kpi-value" id="kpi-proj">—</span>
+      <span class="kpi-sub" id="kpi-proj-margin">—</span>
+    </article>
+    <article class="kpi indigo">
+      <span class="kpi-label">Actual Profit</span>
+      <span class="kpi-value" id="kpi-act">—</span>
+      <span class="kpi-sub" id="kpi-act-margin">—</span>
+    </article>
+    <article class="kpi">
+      <span class="kpi-label">Variance</span>
+      <span class="kpi-value" id="kpi-var">—</span>
+      <span class="kpi-sub" id="kpi-var-sub">vs. plan</span>
+    </article>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="panel">
+    <header class="panel-head">
+      <h2>Money Flow</h2>
+      <span class="muted small">How revenue splits into costs &amp; profit</span>
+    </header>
+    <div class="flow-viz">
+      <div class="flow-row">
+        <div class="flow-label">
+          <span class="flow-name">Revenue</span>
+          <span class="flow-amt" id="flow-rev">—</span>
+        </div>
+        <div class="flow-bar"><div class="flow-fill rev" id="flow-rev-fill" style="width:100%"></div></div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-label">
+          <span class="flow-name">Costs</span>
+          <span class="flow-amt" id="flow-cost">—</span>
+        </div>
+        <div class="flow-bar"><div class="flow-fill cost" id="flow-cost-fill" style="width:0%"></div></div>
+      </div>
+      <div class="flow-row profit">
+        <div class="flow-label">
+          <span class="flow-name">Profit</span>
+          <span class="flow-amt" id="flow-prof">—</span>
+        </div>
+        <div class="flow-bar"><div class="flow-fill prof" id="flow-prof-fill" style="width:0%"></div></div>
+      </div>
+      <div class="flow-split" id="flow-split">
+        <div class="split-cost" id="split-cost" style="width:0%"><span>Costs</span></div>
+        <div class="split-prof" id="split-prof" style="width:0%"><span>Profit</span></div>
+      </div>
+      <div class="flow-meta muted small" id="flow-meta">—</div>
+    </div>
+  </div>
+  <div class="panel">
+    <header class="panel-head">
+      <h2>Revenue · Costs · Profit</h2>
+      <span class="muted small">Projected vs Actual</span>
+    </header>
+    <div class="chart-wrap"><canvas id="chart-rcp"></canvas></div>
+  </div>
+</section>
+
+<section class="panel">
+  <header class="panel-head">
+    <h2>Top Variance Drivers</h2>
+    <span class="muted small">Largest deviations from plan</span>
+  </header>
+  <div class="table-wrap">
+    <table class="data-table" id="variance-table">
+      <thead><tr><th>Category</th><th>Kind</th><th class="num">Projected</th><th class="num">Actual</th><th class="num">Δ</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/profit.js') }}"></script>
+{% endblock %}

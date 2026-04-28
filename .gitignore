@@ -1,0 +1,33 @@
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# --- Virtualenvs ---
+.venv/
+venv/
+env/
+
+# --- App data (never commit personal financial data) ---
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# --- Personal spreadsheets ---
+# The real budget file is git-ignored; ship personal_budget.example.xlsx instead.
+personal_budget.xlsx
+*.private.xlsx
+
+# --- Secrets / env ---
+.env
+.env.*
+!.env.example
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
